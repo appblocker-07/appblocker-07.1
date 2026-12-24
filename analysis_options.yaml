@@ -1,0 +1,16 @@
+# Static analysis for FocusGuard.
+#
+# The project uses the standard Flutter lint set so that
+# `flutter analyze` runs clean, plus a few analyzer guards that keep the
+# glass widgets honest (unused code and dead imports fail fast).
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+  errors:
+    # Treat unused imports/elements as hard failures so regressions surface
+    # in CI rather than piling up as hints.
+    unused_import: warning
+    unused_element: warning

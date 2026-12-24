@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same canvas the Flutter screens sit on: a dark blue/violet gradient
+     with two soft blobs that give the glass something to refract. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:centerColor="#E6131033"
+                android:endColor="#F205060F"
+                android:startColor="#F20B1026"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item
+        android:width="300dp"
+        android:height="300dp"
+        android:gravity="top|end"
+        android:top="-70dp"
+        android:right="-70dp">
+        <shape android:shape="oval">
+            <gradient
+                android:centerColor="#669333EA"
+                android:endColor="#009333EA"
+                android:gradientRadius="150dp"
+                android:startColor="#8C9333EA"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item
+        android:width="280dp"
+        android:height="280dp"
+        android:bottom="-80dp"
+        android:gravity="bottom|start"
+        android:left="-60dp">
+        <shape android:shape="oval">
+            <gradient
+                android:centerColor="#592563EB"
+                android:endColor="#002563EB"
+                android:gradientRadius="140dp"
+                android:startColor="#802563EB"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>
