@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Canvas: the same three stops as lib/theme/app_colors.dart. -->
+    <color name="canvas_top">#0B1026</color>
+    <color name="canvas_mid">#131033</color>
+    <color name="canvas_bottom">#05060F</color>
+
+    <!-- Glass tokens. -->
+    <color name="glass_fill">#26FFFFFF</color>
+    <color name="glass_fill_strong">#33FFFFFF</color>
+    <color name="glass_stroke">#59FFFFFF</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_tertiary">#8AFFFFFF</color>
+
+    <!-- Accents. -->
+    <color name="accent">#7C8CFF</color>
+    <color name="accent_bright">#9DB0FF</color>
+    <color name="blob_blue">#2563EB</color>
+    <color name="blob_purple">#9333EA</color>
+    <color name="blob_pink">#EC4899</color>
+</resources>

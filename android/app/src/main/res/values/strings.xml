@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FocusGuard</string>
+
+    <!-- Accessibility service -->
+    <string name="accessibility_service_label">FocusGuard blocker</string>
+    <string name="accessibility_service_description">FocusGuard watches which app comes to the front so it can hold back the apps you blocked while Focus Mode is ON. It never reads what is on your screen.</string>
+
+    <!-- Foreground notification -->
+    <string name="blocker_notification_channel">Focus blocking</string>
+    <string name="blocker_notification_title">Focus Mode is ON</string>
+    <string name="blocker_notification_text">Blocked apps open the glass focus screen instead.</string>
+
+    <!-- Overlay -->
+    <string name="overlay_title">Focus Mode ON Hai</string>
+    <string name="overlay_default_app">This app</string>
+    <string name="overlay_message">%1$s is held back while your session runs. The glass is the only thing you need right now.</string>
+    <string name="overlay_go_back">Wapas Jao</string>
+    <string name="overlay_emergency_unlock">Emergency Unlock (2 min wait)</string>
+    <string name="overlay_emergency_unlock_minutes">Emergency Unlock (%1$d min wait)</string>
+    <string name="overlay_emergency_waiting">Unlocking in %1$d:%2$02d</string>
+    <string name="overlay_footnote">Emergency unlock opens this app for 5 minutes, once per session.</string>
+    <string name="overlay_icon_description">FocusGuard shield</string>
+    <string name="overlay_session">Session running</string>
+</resources>

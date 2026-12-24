@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    FocusGuard's Windows blocking helper.
+
+    One process, no packages: it polls the foreground window once a second,
+    minimises anything the Flutter app put on the blocklist, and reports back
+    through three small JSON files (see README.md in this folder).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>FocusGuardBlocker</RootNamespace>
+    <AssemblyName>FocusGuardBlocker</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+</Project>

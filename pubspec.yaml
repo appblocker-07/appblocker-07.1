@@ -1,0 +1,32 @@
+name: focus_guard
+description: "FocusGuard — a liquid-glass focus timer and app blocker built with Flutter."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  # cupertino_liquid_glass needs Dart 3.8 / Flutter 3.32 or newer.
+  sdk: ">=3.8.0 <4.0.0"
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Liquid Glass design system.
+  cupertino_liquid_glass: ^0.10.0
+  glass: ^3.0.1
+
+  # Local persistence.
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Accepted as a range so the project resolves on both older and newer
+  # Flutter SDKs (flutter_lints 6.x requires a very recent Dart).
+  flutter_lints: ">=5.0.0 <7.0.0"
+
+flutter:
+  uses-material-design: true
