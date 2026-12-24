@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart' show TextTheme;
 import 'package:flutter/painting.dart';
 
 import 'app_colors.dart';

@@ -180,12 +180,16 @@ class BlockingBridgeWindows {
     }
     final Map<String, dynamic>? beat = _readJson(_heartbeatFile);
     final bool fresh = _isFresh(beat);
+    // Read the two fields out of the heartbeat before building the status: a
+    // null-aware index inside a `?:` is ambiguous to the parser.
+    final Object? elevated = beat == null ? null : beat['elevated'];
+    final Object? seen = beat == null ? null : beat['foreground'];
     return WindowsBlockerStatus(
       helperPath: _helperPath,
       running: fresh,
-      elevated: fresh && beat?['elevated'] == true,
+      elevated: fresh && elevated == true,
       autoStart: await _autoStartInstalled(),
-      foreground: fresh ? beat?['foreground'] as String? : null,
+      foreground: fresh && seen is String ? seen : null,
     );
   }
 
@@ -414,7 +418,7 @@ class BlockingBridgeWindows {
     }
   }
 
-  String get _helperPath {
+  String? get _helperPath {
     if (!_helperResolved) {
       _helperCache = _resolveHelper();
       _helperResolved = true;
