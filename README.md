@@ -235,6 +235,40 @@ The liquid-glass refraction uses a fragment shader, so it looks best with the
 Impeller renderer (the default on iOS and Android). On renderers without shader
 support the glass falls back to blur + tint, which still reads as glass.
 
+### Release files from CI (GitHub Actions)
+
+`.github/workflows/build.yml` builds all three release files: on every push to
+`main`, and by hand from the **Actions** tab.
+
+1. Open the repository on GitHub and click the **Actions** tab.
+2. Pick **Build release files** in the left sidebar.
+3. Open the run you want — a green tick means all three jobs passed. (To start
+   one yourself: **Run workflow → Run workflow**, i.e. `workflow_dispatch`.)
+4. Scroll to **Artifacts** at the bottom of the run summary and download:
+
+| Artifact                    | What is inside |
+| --------------------------- | -------------- |
+| `FocusGuard-Android`        | `app-release.apk` — signed with the debug key, installs as is |
+| `FocusGuard-Windows`        | `FocusGuard-Windows-x64.zip` — the whole Release folder, with `FocusGuardBlocker.exe` already copied beside `focus_guard.exe` |
+| `FocusGuard-Linux-AppImage` | `FocusGuard-Linux-x86_64.AppImage` — `chmod +x` it and run |
+
+Artifacts are zip downloads that expire after 30 days, so keep a copy if you
+want to hand one out later. The same files can be pulled from a terminal:
+
+```bash
+gh run list --workflow build.yml
+gh run download <run-id> --name FocusGuard-Android
+gh run download <run-id> --name FocusGuard-Windows
+gh run download <run-id> --name FocusGuard-Linux-AppImage
+```
+
+The Windows and Linux jobs generate their platform runner folders
+(`flutter create --platforms=...`, in a scratch project, copied in) because
+`windows/runner` and `linux/` are produced by the Flutter tool rather than
+checked in; `lib/`, `android/` and `windows/blocker/` are used exactly as
+committed. Nothing in the workflow signs or publishes anything — it only
+builds and uploads.
+
 ## Android blocking
 
 Hive stays the single source of truth on the Dart side. The accessibility
