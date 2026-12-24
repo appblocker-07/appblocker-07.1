@@ -23,7 +23,18 @@ concurrency:
   group: build-release-${{ github.ref }}
   cancel-in-progress: true
 
+# The two SDKs are not interchangeable:
+#
+# * Android needs 3.32.8. Current stable (3.50.x) requires Gradle 9.3.1, and
+#   android/ is on the Gradle 8.12 / AGP 8.7.3 / KGP 2.1.0 generation; 3.32.8
+#   is the newest release that accepts that wrapper. To raise it, bump
+#   gradle-wrapper.properties plus the AGP/KGP versions in
+#   android/settings.gradle.kts and android/build.gradle.kts first.
+# * The desktop jobs need a Flutter recent enough to know the Visual Studio on
+#   windows-latest (3.32.8 asks for the VS 2019 generator, which is gone), so
+#   they follow stable.
 env:
+  FLUTTER_VERSION_ANDROID: 3.32.8
   FLUTTER_CHANNEL: stable
   FLUTTER_PROJECT_NAME: focus_guard
   ARTIFACT_RETENTION_DAYS: 30
@@ -46,7 +57,8 @@ jobs:
       - name: Set up Flutter (stable)
         uses: subosito/flutter-action@v2
         with:
-          channel: ${{ env.FLUTTER_CHANNEL }}
+          flutter-version: ${{ env.FLUTTER_VERSION_ANDROID }}
+          channel: stable
           cache: true
 
       - name: Install dependencies

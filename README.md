@@ -223,6 +223,10 @@ that opens the right system page (or, on Windows, starts the helper).
 Requirements:
 
 - Flutter 3.32 or newer (Dart 3.8+); `cupertino_liquid_glass` requires it.
+  The Android CI job pins **3.32.8**, because current stable demands Gradle
+  9.3.1+ and `android/` is on the Gradle 8.12 / AGP 8.7.3 / KGP 2.1.0
+  generation; raise the pin only together with those versions. The Windows and
+  Linux jobs follow stable, which is what knows the newest Visual Studio.
 - `glass` 3.x needs Flutter 3.29+.
 - Android: `minSdk` from `flutter.minSdkVersion` (24+); the backdrop blur in
   the wall needs Android 12 (API 31) and degrades to a plain dim below that.
